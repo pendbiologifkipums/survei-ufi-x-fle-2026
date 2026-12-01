@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survei Kepuasan & Minat Studi Peserta UFI 2027 – Pendidikan Biologi FKIP UMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1044E5;
+      --blue-dark: #0A31AB;
+      --yellow: #FFD426;
+      --yellow-light: #FFF7D1;
+      --red: #F23827;
+      --red-light: #FFE9E6;
+      --black: #111111;
+      --white: #FFFFFF;
+      --bg-canvas: #FDFDFB;
+      --text-muted: #334155;
+      --shadow-hard: 4px 4px 0px #111111;
+      --shadow-hard-lg: 6px 6px 0px #111111;
+      --shadow-hard-sm: 2px 2px 0px #111111;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grid-paper {
+      background-color: var(--white);
+      background-image:
+        linear-gradient(to right, rgba(16, 68, 229, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 68, 229, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2.5px solid var(--black);
+      padding: 10px 16px;
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      font-family: 'Londrina Solid', cursive;
+      font-size: 20px;
+      line-height: 1.05;
+      letter-spacing: 0.5px;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .progress-box { flex: 1; max-width: 420px; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 99px;
+      overflow: hidden;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--red) 50%, var(--yellow) 100%);
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-sticker {
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-family: 'Londrina Solid', cursive;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      box-shadow: var(--shadow-hard-sm);
+      transform: rotate(2deg);
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 28px auto 0;
+      padding: 0 16px 40px;
+    }
+
+    .hero-section {
+      position: relative;
+      padding: 12px 4px 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow);
+      color: var(--black);
+      border: 2.5px solid var(--black);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-weight: 800;
+      font-size: 12.5px;
+      letter-spacing: 0.4px;
+      box-shadow: var(--shadow-hard);
+      transform: rotate(-1.5deg);
+    }
+
+    .hero-speech-bubble {
+      background: var(--black);
+      color: var(--yellow);
+      font-family: 'Permanent Marker', cursive;
+      font-size: 14px;
+      padding: 6px 16px;
+      border-radius: 99px;
+      transform: rotate(3deg);
+      box-shadow: 3px 3px 0px var(--blue);
+    }
+
+    .hero-title {
+      font-family: 'Londrina Solid', cursive;
+      font-size: clamp(34px, 5.5vw, 54px);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--black);
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .hero-title .highlight-blue { color: var(--blue); display: inline-block; }
+    .hero-title .highlight-underline { position: relative; display: inline-block; }
+    .hero-title .highlight-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 8px;
+      background: var(--yellow);
+      border-radius: 99px;
+      z-index: -1;
+    }
+
+    .hero-desc-card {
+      background: var(--white);
+      border: 2.5px solid var(--black);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-hard);
+      position: relative;
+    }
+
+    .hero-desc-card p { font-size: 15px; font-weight: 500; color: var(--black); }
+
+    .hero-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill-tag-red {
+      background: var(--red);
+      color: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .pill-tag-outline {
+      background: var(--white);
+      color: var(--black);
+      border: 2px solid var(--black);
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .doodle-star { position: absolute; right: 10px; top: 42px; pointer-events: none; }
+
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .step-item {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .step-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Londrina Solid', cursive;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .step-circle.blue { background: var(--blue); color: var(--white); }
+    .step-circle.red { background: var(--red); color: var(--white); }
+    .step-circle.yellow { background: var(--yellow); color: var(--black); }
+
+    .step-name { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+
+    .block-section {
+      border-radius: var(--radius-xl);
+      border: 3px solid var(--black);
+      padding: 28px 24px;
+      margin-bottom: 34px;
+      box-shadow: var(--shadow-hard-lg);
+      position: relative;
+    }
+
+    .block-blue { background-color: var(--blue); }
+    .block-yellow { background-color: var(--yellow); }
+    .block-red { background-color: var(--red); }
+
+    .binder-clip { position: absolute; top: -22px; right: 36px; width: 44px; height: 44px; z-index: 5; }
+    .tape-strip {
+      position: absolute;
+      top: -12px;
+      left: 32px;
+      width: 76px;
+      height: 24px;
+      background: rgba(255, 212, 38, 0.92);
+      border: 2px solid var(--black);
+      transform: rotate(-4deg);
+      z-index: 5;
+    }
+    .tape-strip.red-tape { background: var(--red); left: auto; right: 32px; transform: rotate(3deg); }
+
+    .section-head-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-pill-tag {
+      display: inline-block;
+      background: var(--black);
+      color: var(--yellow);
+      font-family: 'Permanent Marker', cursive;
+      font-size: 14px;
+      padding: 4px 14px;
+      border-radius: 8px;
+      transform: rotate(-1.5deg);
+    }
+
+    .block-heading {
+      font-family: 'Londrina Solid', cursive;
+      font-size: clamp(24px, 4vw, 32px);
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .block-blue .block-heading, .block-red .block-heading {
+      color: var(--white);
+      text-shadow: 2px 2px 0px var(--black);
+    }
+
+    .block-yellow .block-heading { color: var(--black); }
+
+    .block-subtext { font-size: 14px; font-weight: 600; margin-top: 4px; }
+    .block-blue .block-subtext, .block-red .block-subtext { color: rgba(255, 255, 255, 0.92); }
+    .block-yellow .block-subtext { color: var(--black); }
+
+    .inner-paper-card {
+      border: 2.5px solid var(--black);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .q-group {
+      margin-bottom: 22px;
+      padding: 16px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .q-group:last-child { margin-bottom: 0; }
+    .q-group.has-error { background-color: var(--red-light); border-color: var(--red); box-shadow: 4px 4px 0px var(--red); }
+
+    .q-label { display: block; font-size: 15px; font-weight: 700; color: var(--black); margin-bottom: 12px; }
+
+    .req-star {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1.5px solid var(--black);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 10px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--black);
+    }
+
+    .q-group.has-error .error-msg, .likert-item.has-error .error-msg { display: inline-block; }
+
+    input[type="text"], input[type="tel"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--black);
+      background-color: #F8FAFC;
+      border: 2px solid var(--black);
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+
+    input[type="text"]:focus, input[type="tel"]:focus, select:focus, textarea:focus {
+      outline: none;
+      background-color: var(--yellow-light);
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    textarea { min-height: 100px; resize: vertical; }
+
+    .dual-input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sub-label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--blue); margin-bottom: 5px; }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill-option { position: relative; flex: 1; min-width: 95px; }
+    .pill-option input { position: absolute; opacity: 0; cursor: pointer; }
+
+    .pill-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--black);
+      cursor: pointer;
+      box-shadow: var(--shadow-hard-sm);
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .pill-label:hover { background: var(--yellow-light); transform: translateY(-1px); }
+    .pill-option input:checked + .pill-label { background: var(--blue); color: var(--white); box-shadow: 3px 3px 0px var(--black); }
+
+    .option-list { display: flex; flex-direction: column; gap: 10px; }
+    .choice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #F8FAFC;
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-item:hover { background: var(--yellow-light); }
+    .choice-item input[type="radio"], .choice-item input[type="checkbox"] {
+      width: 20px; height: 20px; margin-top: 2px; accent-color: var(--blue); cursor: pointer; flex-shrink: 0;
+    }
+    .choice-item span { font-size: 14.5px; font-weight: 600; color: var(--black); }
+    .choice-item:has(input:checked) { background: var(--yellow); box-shadow: var(--shadow-hard-sm); }
+
+    .conditional-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--yellow-light);
+      border: 2px dashed var(--black);
+      border-radius: 12px;
+    }
+    .conditional-box.active { display: block; }
+
+    .likert-legend {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--black);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .likert-legend span strong { color: var(--yellow); }
+
+    .likert-item {
+      padding: 16px;
+      border: 2px solid var(--black);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      background: var(--white);
+      box-shadow: var(--shadow-hard-sm);
+    }
+    .likert-item:last-child { margin-bottom: 0; }
+    .likert-item.has-error { background-color: var(--red-light); border-color: var(--red); }
+
+    .likert-statement {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .likert-num {
+      background: var(--blue);
+      color: var(--white);
+      border: 1.5px solid var(--black);
+      border-radius: 8px;
+      padding: 1px 8px;
+      font-family: 'Londrina Solid', cursive;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .likert-scale-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .scale-btn { position: relative; }
+    .scale-btn input { position: absolute; opacity: 0; }
+    .scale-btn label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 4px;
+      background: #F8FAFC;
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .scale-btn label:hover { background: var(--yellow-light); transform: translateY(-2px); }
+    .scale-btn label .score { font-family: 'Londrina Solid', cursive; font-size: 20px; color: var(--black); }
+    .scale-btn label .desc { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-top: 2px; text-align: center; }
+
+    .scale-btn input:checked + label { background: var(--blue); box-shadow: 3px 3px 0px var(--black); transform: translate(-1px, -2px); }
+    .scale-btn input:checked + label .score, .scale-btn input:checked + label .desc { color: var(--white); }
+
+    .cta-submit-banner {
+      background: var(--yellow);
+      border: 3px solid var(--black);
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-hard-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .cta-text-box { flex: 1; min-width: 240px; }
+    .cta-text-box h3 { font-family: 'Londrina Solid', cursive; font-size: 30px; line-height: 1.1; color: var(--black); margin-bottom: 6px; }
+    .cta-text-box p { font-size: 14px; font-weight: 600; color: var(--black); }
+
+    .btn-submit {
+      padding: 16px 28px;
+      background: var(--black);
+      color: var(--white);
+      border: 2.5px solid var(--black);
+      border-radius: 99px;
+      font-family: 'Londrina Solid', cursive;
+      font-size: 20px;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px var(--red);
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-submit:hover:not(:disabled) { background: var(--blue); transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--black); }
+    .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    .spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: var(--yellow);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .alert-banner {
+      display: none;
+      background: var(--red);
+      border: 2.5px solid var(--black);
+      color: var(--white);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 22px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .success-card {
+      display: none;
+      background: var(--white);
+      border: 3px solid var(--black);
+      border-radius: var(--radius-xl);
+      padding: 48px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-hard-lg);
+    }
+
+    .success-badge {
+      width: 84px; height: 84px;
+      background: var(--yellow);
+      color: var(--black);
+      border: 3px solid var(--black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .success-card h2 { font-family: 'Londrina Solid', cursive; font-size: 36px; color: var(--blue); margin-bottom: 10px; }
+    .success-card p { font-size: 15px; font-weight: 600; color: var(--black); max-width: 500px; margin: 0 auto 28px; }
+
+    .btn-reset {
+      padding: 14px 26px;
+      background: var(--yellow);
+      color: var(--black);
+      border: 2.5px solid var(--black);
+      border-radius: 99px;
+      font-family: 'Londrina Solid', cursive;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: var(--shadow-hard);
+    }
+    .btn-reset:hover { background: var(--blue); color: var(--white); transform: translate(-2px, -2px); }
+
+    .site-footer {
+      background: var(--blue);
+      color: var(--white);
+      border-top: 3px solid var(--black);
+      padding: 36px 16px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand { font-family: 'Londrina Solid', cursive; font-size: 26px; line-height: 1.1; }
+    .footer-sub { font-size: 13px; opacity: 0.9; margin-top: 4px; }
+    .footer-sticker {
+      background: var(--white);
+      color: var(--black);
+      border: 2.5px solid var(--black);
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-family: 'Londrina Solid', cursive;
+      font-size: 18px;
+      box-shadow: var(--shadow-hard);
+      transform: rotate(-2deg);
+    }
+
+    @media (max-width: 640px) {
+      .nav-sticker { display: none; }
+      .steps-strip { grid-template-columns: repeat(2, 1fr); }
+      .block-section { padding: 22px 14px; }
+      .inner-paper-card { padding: 16px 12px; }
+      .dual-input-grid { grid-template-columns: 1fr; }
+      .scale-btn label .desc { display: none; }
+      .cta-submit-banner { flex-direction: column; text-align: center; }
+      .btn-submit { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav" id="progressWrapper">
+    <div class="nav-inner">
+      <div class="brand-mark">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="16" fill="#FFD426" stroke="#111111" stroke-width="2.5"/>
+          <circle cx="13" cy="14" r="2" fill="#111111"/>
+          <circle cx="23" cy="14" r="2" fill="#111111"/>
+          <path d="M11 21C13 24.5 23 24.5 25 21" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>BIO FKIP UMS</span>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-meta">
+          <span>Progres Survei</span>
+          <span id="progressText">0% Selesai</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="nav-sticker">UFI 2027 ✨</div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero-section">
+      <svg class="doodle-star" width="54" height="54" viewBox="0 0 60 60" fill="none">
+        <path d="M30 4L35 20L52 14L40 28L55 38L37 38L40 55L28 41L15 53L20 36L4 32L20 24L13 8L27 19L30 4Z" fill="#F23827" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="25" cy="27" r="2.2" fill="#FFFFFF"/>
+        <circle cx="33" cy="27" r="2.2" fill="#FFFFFF"/>
+      </svg>
+
+      <div class="hero-top-row">
+        <span class="hero-badge">🔬 PENDIDIKAN BIOLOGI • FKIP UMS</span>
+        <span class="hero-speech-bubble">HALO PESERTA UFI 2027!</span>
+      </div>
+
+      <h1 class="hero-title">
+        SURVEI KEPUASAN &amp; <span class="highlight-blue">MINAT STUDI</span> PESERTA <span class="highlight-underline">UFI 2027</span> – PENDIDIKAN BIOLOGI FKIP UMS
+      </h1>
+
+      <div class="hero-desc-card grid-paper">
+        <p>Survei ini bertujuan mengetahui kepuasan peserta terhadap kegiatan dan minat mereka untuk melanjutkan studi di Program Studi Pendidikan Biologi FKIP UMS, sebagai bahan evaluasi dan pengembangan kegiatan selanjutnya.</p>
+        <div class="hero-meta-pills">
+          <span class="pill-tag-red">* Wajib Diisi</span>
+          <span class="pill-tag-outline">⏱️ Estimasi ± 2 Menit</span>
+          <span class="pill-tag-outline">📱 Mobile &amp; Desktop Friendly</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="steps-strip">
+      <div class="step-item"><span class="step-circle blue">1</span><span class="step-name">A. Identitas</span></div>
+      <div class="step-item"><span class="step-circle red">2</span><span class="step-name">B. Kepuasan</span></div>
+      <div class="step-item"><span class="step-circle yellow">3</span><span class="step-name">C. Minat Studi</span></div>
+      <div class="step-item"><span class="step-circle blue">4</span><span class="step-name">D. Kesan Saran</span></div>
+    </div>
+
+    <div class="alert-banner" id="globalAlert"></div>
+
+    <form id="surveyForm" novalidate>
+      <!-- BAGIAN A -->
+      <section class="block-section block-blue">
+        <svg class="binder-clip" viewBox="0 0 48 48" fill="none">
+          <path d="M16 14V8C16 5.79086 17.7909 4 20 4H28C30.2091 4 32 5.79086 32 8V14" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+          <rect x="10" y="13" width="28" height="22" rx="4" fill="#111111"/>
+          <path d="M14 26H34" stroke="#FFD426" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+
+        <div class="section-head-bar">
+          <div>
+            <span class="section-pill-tag">BAGIAN A • STEP 01</span>
+            <h2 class="block-heading">IDENTITAS RESPONDEN</h2>
+            <p class="block-subtext">Lengkapi data diri Anda secara singkat sebelum memulai penilaian.</p>
+          </div>
+        </div>
+
+        <div class="inner-paper-card grid-paper">
+          <div class="q-group" id="group-nama">
+            <label class="q-label" for="nama">1. Nama (opsional)</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap atau nama panggilan Anda">
+          </div>
+
+          <div class="q-group" id="group-sekolah">
+            <label class="q-label" for="sekolah">2. Asal sekolah <span class="req-star">WAJIB</span></label>
+            <input type="text" id="sekolah" name="sekolah" placeholder="Contoh: SMA Negeri 1 Surakarta" required>
+            <div class="error-msg">Mohon isi asal sekolah Anda.</div>
+          </div>
+
+          <div class="q-group" id="group-kelas">
+            <label class="q-label">3. Kelas <span class="req-star">WAJIB</span></label>
+            <div class="pill-group">
+              <label class="pill-option"><input type="radio" name="kelas" value="10" required><span class="pill-label">Kelas 10</span></label>
+              <label class="pill-option"><input type="radio" name="kelas" value="11"><span class="pill-label">Kelas 11</span></label>
+              <label class="pill-option"><input type="radio" name="kelas" value="12"><span class="pill-label">Kelas 12</span></label>
+            </div>
+            <div class="error-msg">Mohon pilih kelas Anda saat ini.</div>
+          </div>
+
+          <div class="q-group" id="group-jurusan">
+            <label class="q-label">4. Jurusan/peminatan di SMA <span class="req-star">WAJIB</span></label>
+            <div class="option-list">
+              <label class="choice-item"><input type="radio" name="jurusan" value="IPA" required><span>IPA</span></label>
+              <label class="choice-item"><input type="radio" name="jurusan" value="IPS"><span>IPS</span></label>
+              <label class="choice-item"><input type="radio" name="jurusan" value="Bahasa"><span>Bahasa</span></label>
+              <label class="choice-item"><input type="radio" name="jurusan" value="SMK"><span>SMK</span></label>
+              <label class="choice-item"><input type="radio" name="jurusan" value="Lainnya"><span>Lainnya</span></label>
+            </div>
+            <div class="conditional-box" id="box-jurusan-smk">
+              <input type="text" id="jurusan_smk_detail" name="jurusan_smk_detail" placeholder="Tuliskan jurusan SMK Anda (contoh: Farmasi, TKJ, dll.)">
+            </div>
+            <div class="conditional-box" id="box-jurusan-lainnya">
+              <input type="text" id="jurusan_lainnya_detail" name="jurusan_lainnya_detail" placeholder="Tuliskan jurusan/peminatan Anda (contoh: Kurikulum Merdeka / Saintek)">
+            </div>
+            <div class="error-msg">Mohon pilih jurusan/peminatan Anda.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN B -->
+      <section class="block-section block-yellow">
+        <div class="tape-strip red-tape"></div>
+        <div class="section-head-bar">
+          <div>
+            <span class="section-pill-tag">BAGIAN B • STEP 02</span>
+            <h2 class="block-heading">KEPUASAN KEGIATAN (SKALA 1–5)</h2>
+            <p class="block-subtext">Berikan penilaian jujur Anda terhadap rangkaian kegiatan UFI 2027.</p>
+          </div>
+        </div>
+
+        <div class="inner-paper-card grid-paper">
+          <div class="likert-legend">
+            <span><strong>1</strong> = Sangat Tidak Setuju</span>
+            <span><strong>3</strong> = Netral</span>
+            <span><strong>5</strong> = Sangat Setuju</span>
+          </div>
+          <div id="likertContainer"></div>
+        </div>
+      </section>
+
+      <!-- BAGIAN C -->
+      <section class="block-section block-red">
+        <div class="tape-strip"></div>
+        <div class="section-head-bar">
+          <div>
+            <span class="section-pill-tag">BAGIAN C • STEP 03</span>
+            <h2 class="block-heading">KETERTARIKAN PADA PROGRAM STUDI PENDIDIKAN BIOLOGI FKIP UMS</h2>
+            <p class="block-subtext">Bantu kami memahami minat dan rencana studi Anda setelah lulus sekolah.</p>
+          </div>
+        </div>
+
+        <div class="inner-paper-card grid-paper">
+          <div class="q-group" id="group-c1">
+            <label class="q-label">1. Sebelum kegiatan ini, seberapa kenal kamu dengan Program Studi Pendidikan Biologi? <span class="req-star">WAJIB</span></label>
+            <div class="likert-legend" style="margin-bottom: 12px;">
+              <span><strong>1</strong> = Tidak kenal sama sekali</span>
+              <span><strong>5</strong> = Sangat kenal</span>
+            </div>
+            <div class="likert-scale-row">
+              <div class="scale-btn"><input type="radio" id="c1_1" name="c1" value="1" required><label for="c1_1"><span class="score">1</span><span class="desc">Tidak kenal</span></label></div>
+              <div class="scale-btn"><input type="radio" id="c1_2" name="c1" value="2"><label for="c1_2"><span class="score">2</span><span class="desc">Kurang kenal</span></label></div>
+              <div class="scale-btn"><input type="radio" id="c1_3" name="c1" value="3"><label for="c1_3"><span class="score">3</span><span class="desc">Cukup kenal</span></label></div>
+              <div class="scale-btn"><input type="radio" id="c1_4" name="c1" value="4"><label for="c1_4"><span class="score">4</span><span class="desc">Kenal</span></label></div>
+              <div class="scale-btn"><input type="radio" id="c1_5" name="c1" value="5"><label for="c1_5"><span class="score">5</span><span class="desc">Sangat kenal</span></label></div>
+            </div>
+            <div class="error-msg">Mohon pilih skala 1 sampai 5.</div>
+          </div>
+
+          <div class="q-group" id="group-c2">
+            <label class="q-label">2. Apakah kamu tertarik mendaftar Program Studi Pendidikan Biologi? <span class="req-star">WAJIB</span></label>
+            <div class="pill-group">
+              <label class="pill-option"><input type="radio" name="c2" value="Ya" required><span class="pill-label">Ya</span></label>
+              <label class="pill-option"><input type="radio" name="c2" value="Mungkin"><span class="pill-label">Mungkin</span></label>
+              <label class="pill-option"><input type="radio" name="c2" value="Tidak"><span class="pill-label">Tidak</span></label>
+            </div>
+            <div class="error-msg">Mohon pilih salah satu jawaban.</div>
+          </div>
+
+          <div class="q-group" id="group-c3">
+            <label class="q-label">3. Apakah kamu tertarik kuliah Pendidikan Biologi di UMS? <span class="req-star">WAJIB</span></label>
+            <div class="pill-group">
+              <label class="pill-option"><input type="radio" name="c3" value="Ya" required><span class="pill-label">Ya</span></label>
+              <label class="pill-option"><input type="radio" name="c3" value="Mungkin"><span class="pill-label">Mungkin</span></label>
+              <label class="pill-option"><input type="radio" name="c3" value="Tidak"><span class="pill-label">Tidak</span></label>
+            </div>
+            <div class="error-msg">Mohon pilih salah satu jawaban.</div>
+          </div>
+
+          <div class="q-group" id="group-c4">
+            <label class="q-label">4. Pilihan program studi pertamamu saat ini:</label>
+            <div class="dual-input-grid">
+              <div><span class="sub-label">Nama Program Studi</span><input type="text" id="c4_prodi" name="c4_prodi" placeholder="Contoh: Pendidikan Biologi"></div>
+              <div><span class="sub-label">Di Kampus</span><input type="text" id="c4_kampus" name="c4_kampus" placeholder="Contoh: UMS"></div>
+            </div>
+          </div>
+
+          <div class="q-group" id="group-c5">
+            <label class="q-label">5. Apa yang paling membuatmu tertarik pada Pendidikan Biologi UMS? <span style="font-weight:500; color:var(--text-muted); font-size:13px;">(boleh pilih lebih dari satu)</span></label>
+            <div class="option-list">
+              <label class="choice-item"><input type="checkbox" name="c5" value="Prospek kerja menjadi guru/pendidik Biologi"><span>Prospek kerja menjadi guru/pendidik Biologi</span></label>
+              <label class="choice-item"><input type="checkbox" name="c5" value="Kegiatan laboratorium dan praktikum"><span>Kegiatan laboratorium dan praktikum</span></label>
+              <label class="choice-item"><input type="checkbox" name="c5" value="Peluang karier lain (peneliti, laboran, konsultan pendidikan, wirausaha)"><span>Peluang karier lain (peneliti, laboran, konsultan pendidikan, wirausaha)</span></label>
+              <label class="choice-item"><input type="checkbox" name="c5" value="Kualitas dosen dan akreditasi"><span>Kualitas dosen dan akreditasi</span></label>
+              <label class="choice-item"><input type="checkbox" name="c5" value="Beasiswa dan biaya kuliah"><span>Beasiswa dan biaya kuliah</span></label>
+              <label class="choice-item"><input type="checkbox" name="c5" value="Lingkungan kampus Islami"><span>Lingkungan kampus Islami</span></label>
+              <label class="choice-item"><input type="checkbox" id="c5_lainnya_cb" name="c5" value="Lainnya"><span>Lainnya</span></label>
+            </div>
+            <div class="conditional-box" id="box-c5-lainnya">
+              <input type="text" id="c5_lainnya_text" placeholder="Tuliskan hal lain yang membuatmu tertarik...">
+            </div>
+          </div>
+
+          <div class="q-group" id="group-c6">
+            <label class="q-label">6. Apa yang masih membuatmu ragu? <span style="font-weight:500; color:var(--text-muted); font-size:13px;">(boleh pilih lebih dari satu)</span></label>
+            <div class="option-list">
+              <label class="choice-item"><input type="checkbox" name="c6" value="Biaya"><span>Biaya</span></label>
+              <label class="choice-item"><input type="checkbox" name="c6" value="Lokasi"><span>Lokasi</span></label>
+              <label class="choice-item"><input type="checkbox" name="c6" value="Tertarik prodi lain"><span>Tertarik prodi lain</span></label>
+              <label class="choice-item"><input type="checkbox" name="c6" value="Belum tahu prospek kerja"><span>Belum tahu prospek kerja</span></label>
+              <label class="choice-item"><input type="checkbox" name="c6" value="Belum dapat izin orang tua"><span>Belum dapat izin orang tua</span></label>
+              <label class="choice-item"><input type="checkbox" id="c6_lainnya_cb" name="c6" value="Lainnya"><span>Lainnya</span></label>
+            </div>
+            <div class="conditional-box" id="box-c6-lainnya">
+              <input type="text" id="c6_lainnya_text" placeholder="Tuliskan hal lain yang masih membuatmu ragu...">
+            </div>
+          </div>
+
+          <div class="q-group" id="group-c7">
+            <label class="q-label" for="c7">7. Jalur masuk yang kamu rencanakan <span class="req-star">WAJIB</span></label>
+            <select id="c7" name="c7" required>
+              <option value="" disabled selected>-- Pilih Jalur Masuk PMB UMS --</option>
+              <option value="Jalur Rapor (e-Seleksi)">Jalur Rapor (e-Seleksi)</option>
+              <option value="Jalur Tes CBT (Computer Based Test)">Jalur Tes CBT (Computer Based Test)</option>
+              <option value="Jalur Prestasi (Akademik / Non-Akademik / Tahfidz)">Jalur Prestasi (Akademik / Non-Akademik / Tahfidz)</option>
+              <option value="Jalur Beasiswa UMS (KIP-K / Tunas Unggul / Unggulan)">Jalur Beasiswa UMS (KIP-K / Tunas Unggul / Unggulan)</option>
+              <option value="Jalur Nilai UTBK">Jalur Nilai UTBK</option>
+              <option value="Belum tahu">Belum tahu</option>
+            </select>
+            <div class="error-msg">Mohon pilih jalur masuk yang Anda rencanakan.</div>
+          </div>
+
+          <div class="q-group" id="group-c8">
+            <label class="q-label">8. Bersediakah kamu dihubungi tim prodi/PMB untuk info pendaftaran? <span class="req-star">WAJIB</span></label>
+            <div class="pill-group">
+              <label class="pill-option"><input type="radio" name="c8_bersedia" value="Ya" required><span class="pill-label">Ya, bersedia</span></label>
+              <label class="pill-option"><input type="radio" name="c8_bersedia" value="Tidak"><span class="pill-label">Tidak</span></label>
+            </div>
+            <div class="conditional-box" id="box-c8-wa">
+              <label class="sub-label" for="c8_wa">Nomor WhatsApp (opsional)</label>
+              <input type="tel" id="c8_wa" name="c8_wa" placeholder="Contoh: 081234567890">
+            </div>
+            <div class="error-msg">Mohon pilih Ya atau Tidak.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN D -->
+      <section class="block-section block-blue">
+        <div class="section-head-bar">
+          <div>
+            <span class="section-pill-tag">BAGIAN D • STEP 04</span>
+            <h2 class="block-heading">KESAN DAN SARAN</h2>
+            <p class="block-subtext">Ceritakan pengalaman paling seru selama mengikuti UFI 2027!</p>
+          </div>
+        </div>
+
+        <div class="inner-paper-card grid-paper">
+          <div class="q-group" id="group-d1">
+            <label class="q-label" for="d1">1. Bagian kegiatan yang paling kamu sukai:</label>
+            <textarea id="d1" name="d1" placeholder="Ceritakan sesi atau momen yang paling berkesan bagi Anda..."></textarea>
+          </div>
+
+          <div class="q-group" id="group-d2">
+            <label class="q-label" for="d2">2. Saran untuk kegiatan berikutnya:</label>
+            <textarea id="d2" name="d2" placeholder="Tuliskan saran atau harapan Anda untuk kegiatan Pendidikan Biologi UMS selanjutnya..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta-submit-banner">
+        <div class="cta-text-box">
+          <h3>SUDAH LENGKAP SEMUA?</h3>
+          <p>Pastikan semua pertanyaan wajib sudah terisi, lalu kirim jawabanmu sekarang!</p>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnSubmit">
+          <span class="spinner" id="btnSpinner"></span>
+          <span id="btnText">KIRIM JAWABAN SURVEI</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="success-card grid-paper" id="successCard">
+      <div class="success-badge">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2>JAWABAN SURVEI BERHASIL TERKIRIM!</h2>
+      <p>Terima kasih telah berpartisipasi dalam <strong>Survei Kepuasan dan Minat Studi Peserta UFI 2027 – Pendidikan Biologi FKIP UMS</strong>. Masukan Anda sangat berharga bagi pengembangan program kami.</p>
+      <button type="button" class="btn-reset" onclick="resetFormSurvey()">ISI SURVEI LAGI (RESPONDEN BARU)</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">PENDIDIKAN BIOLOGI FKIP UMS</div>
+        <div class="footer-sub">Universitas Muhammadiyah Surakarta • Kegiatan UFI 2027</div>
+      </div>
+      <div class="footer-sticker">TERIMA KASIH SUDAH BERPARTISIPASI! 🧬</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA (BERAKHIRAN /exec) DI SINI:
+    // =========================================================================
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx2GsvJotUQic7cJkPSkzZ2BJZhGKlpW7yJwt4YHctFhwo-iaxaPczO3wylN5BRp2o/exec';
+
+    const pernyataanBagianB = [
+      { id: 'b1', text: 'Materi kuliah “The Science of Pee” menarik dan mudah dipahami' },
+      { id: 'b2', text: 'Dosen menyampaikan materi dengan jelas dan menyenangkan' },
+      { id: 'b3', text: 'Role play “Guru Biologi: Uji Urin Sederhana” membuat saya aktif terlibat' },
+      { id: 'b4', text: 'Lab tour menambah wawasan saya tentang fasilitas Pendidikan Biologi UMS' },
+      { id: 'b5', text: 'Sesi Ngobrol Bareng Mahasiswa membantu saya memahami kehidupan kuliah dan prospek karier' },
+      { id: 'b6', text: 'Kakak pendamping (LO) membantu dan ramah' },
+      { id: 'b7', text: 'Waktu setiap sesi sudah cukup' },
+      { id: 'b8', text: 'Secara keseluruhan saya puas mengikuti kegiatan ini' }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('likertContainer');
+      const scaleLabels = ['Sangat Tidak Setuju', 'Tidak Setuju', 'Netral', 'Setuju', 'Sangat Setuju'];
+
+      pernyataanBagianB.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'likert-item';
+        div.id = 'group-' + item.id;
+
+        let buttonsHtml = '';
+        for (let val = 1; val <= 5; val++) {
+          buttonsHtml += `
+            <div class="scale-btn">
+              <input type="radio" id="${item.id}_${val}" name="${item.id}" value="${val}" required>
+              <label for="${item.id}_${val}">
+                <span class="score">${val}</span>
+                <span class="desc">${scaleLabels[val - 1]}</span>
+              </label>
+            </div>
+          `;
+        }
+
+        div.innerHTML = `
+          <div class="likert-statement">
+            <span class="likert-num">#${index + 1}</span>
+            <span>${item.text} <span class="req-star">WAJIB</span></span>
+          </div>
+          <div class="likert-scale-row">${buttonsHtml}</div>
+          <div class="error-msg">Mohon berikan penilaian skala 1 sampai 5 untuk pernyataan ini.</div>
+        `;
+        container.appendChild(div);
+      });
+
+      setupEventListeners();
+      updateProgress();
+    });
+
+    function setupEventListeners() {
+      const form = document.getElementById('surveyForm');
+
+      form.addEventListener('input', updateProgress);
+      form.addEventListener('change', (e) => {
+        updateProgress();
+        clearFieldError(e.target);
+      });
+
+      document.querySelectorAll('input[name="jurusan"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+          document.getElementById('box-jurusan-smk').classList.toggle('active', this.value === 'SMK');
+          document.getElementById('box-jurusan-lainnya').classList.toggle('active', this.value === 'Lainnya');
+        });
+      });
+
+      document.getElementById('c5_lainnya_cb').addEventListener('change', function() {
+        document.getElementById('box-c5-lainnya').classList.toggle('active', this.checked);
+      });
+
+      document.getElementById('c6_lainnya_cb').addEventListener('change', function() {
+        document.getElementById('box-c6-lainnya').classList.toggle('active', this.checked);
+      });
+
+      document.querySelectorAll('input[name="c8_bersedia"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+          document.getElementById('box-c8-wa').classList.toggle('active', this.value === 'Ya');
+        });
+      });
+
+      form.addEventListener('submit', handleFormSubmit);
+    }
+
+    function updateProgress() {
+      const requiredFields = [
+        () => document.getElementById('sekolah').value.trim() !== '',
+        () => document.querySelector('input[name="kelas"]:checked') !== null,
+        () => document.querySelector('input[name="jurusan"]:checked') !== null,
+        () => document.querySelector('input[name="b1"]:checked') !== null,
+        () => document.querySelector('input[name="b2"]:checked') !== null,
+        () => document.querySelector('input[name="b3"]:checked') !== null,
+        () => document.querySelector('input[name="b4"]:checked') !== null,
+        () => document.querySelector('input[name="b5"]:checked') !== null,
+        () => document.querySelector('input[name="b6"]:checked') !== null,
+        () => document.querySelector('input[name="b7"]:checked') !== null,
+        () => document.querySelector('input[name="b8"]:checked') !== null,
+        () => document.querySelector('input[name="c1"]:checked') !== null,
+        () => document.querySelector('input[name="c2"]:checked') !== null,
+        () => document.querySelector('input[name="c3"]:checked') !== null,
+        () => document.getElementById('c7').value !== '',
+        () => document.querySelector('input[name="c8_bersedia"]:checked') !== null
+      ];
+
+      let completed = 0;
+      requiredFields.forEach(check => { if (check()) completed++; });
+
+      const percentage = Math.round((completed / requiredFields.length) * 100);
+      document.getElementById('progressBar').style.width = percentage + '%';
+      document.getElementById('progressText').textContent = percentage + '% Selesai';
+    }
+
+    function clearFieldError(target) {
+      const parentGroup = target.closest('.q-group, .likert-item');
+      if (parentGroup) parentGroup.classList.remove('has-error');
+    }
+
+    function validateForm() {
+      let isValid = true;
+      let firstErrorElement = null;
+
+      const setError = (groupId) => {
+        const el = document.getElementById(groupId);
+        if (el) {
+          el.classList.add('has-error');
+          if (!firstErrorElement) firstErrorElement = el;
+        }
+        isValid = false;
+      };
+
+      document.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
+      document.getElementById('globalAlert').style.display = 'none';
+
+      if (document.getElementById('sekolah').value.trim() === '') setError('group-sekolah');
+      if (!document.querySelector('input[name="kelas"]:checked')) setError('group-kelas');
+      if (!document.querySelector('input[name="jurusan"]:checked')) setError('group-jurusan');
+
+      for (let i = 1; i <= 8; i++) {
+        if (!document.querySelector(`input[name="b${i}"]:checked`)) setError(`group-b${i}`);
+      }
+
+      if (!document.querySelector('input[name="c1"]:checked')) setError('group-c1');
+      if (!document.querySelector('input[name="c2"]:checked')) setError('group-c2');
+      if (!document.querySelector('input[name="c3"]:checked')) setError('group-c3');
+      if (document.getElementById('c7').value === '') setError('group-c7');
+      if (!document.querySelector('input[name="c8_bersedia"]:checked')) setError('group-c8');
+
+      if (!isValid && firstErrorElement) {
+        const alertBox = document.getElementById('globalAlert');
+        alertBox.textContent = '⚠️ Masih ada pertanyaan wajib yang belum diisi. Silakan periksa kotak yang ditandai merah!';
+        alertBox.style.display = 'block';
+        firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      return isValid;
+    }
+
+    function getCheckboxValues(name, otherCheckboxId, otherTextId) {
+      const checked = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`));
+      if (checked.length === 0) return '-';
+
+      return checked.map(cb => {
+        if (cb.id === otherCheckboxId) {
+          const detail = document.getElementById(otherTextId).value.trim();
+          return detail ? `Lainnya: ${detail}` : 'Lainnya';
+        }
+        return cb.value;
+      }).join('; ');
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      if (!validateForm()) return;
+
+      const btnSubmit = document.getElementById('btnSubmit');
+      const btnSpinner = document.getElementById('btnSpinner');
+      const btnText = document.getElementById('btnText');
+
+      btnSubmit.disabled = true;
+      btnSpinner.style.display = 'inline-block';
+      btnText.textContent = 'MENYIMPAN JAWABAN...';
+
+      const payload = {
+        nama: document.getElementById('nama').value,
+        sekolah: document.getElementById('sekolah').value,
+        kelas: document.querySelector('input[name="kelas"]:checked').value,
+        jurusan: document.querySelector('input[name="jurusan"]:checked').value,
+        jurusan_smk_detail: document.getElementById('jurusan_smk_detail').value,
+        jurusan_lainnya_detail: document.getElementById('jurusan_lainnya_detail').value,
+        b1: document.querySelector('input[name="b1"]:checked').value,
+        b2: document.querySelector('input[name="b2"]:checked').value,
+        b3: document.querySelector('input[name="b3"]:checked').value,
+        b4: document.querySelector('input[name="b4"]:checked').value,
+        b5: document.querySelector('input[name="b5"]:checked').value,
+        b6: document.querySelector('input[name="b6"]:checked').value,
+        b7: document.querySelector('input[name="b7"]:checked').value,
+        b8: document.querySelector('input[name="b8"]:checked').value,
+        c1: document.querySelector('input[name="c1"]:checked').value,
+        c2: document.querySelector('input[name="c2"]:checked').value,
+        c3: document.querySelector('input[name="c3"]:checked').value,
+        c4_prodi: document.getElementById('c4_prodi').value,
+        c4_kampus: document.getElementById('c4_kampus').value,
+        c5: getCheckboxValues('c5', 'c5_lainnya_cb', 'c5_lainnya_text'),
+        c6: getCheckboxValues('c6', 'c6_lainnya_cb', 'c6_lainnya_text'),
+        c7: document.getElementById('c7').value,
+        c8_bersedia: document.querySelector('input[name="c8_bersedia"]:checked').value,
+        c8_wa: document.getElementById('c8_wa').value,
+        d1: document.getElementById('d1').value,
+        d2: document.getElementById('d2').value
+      };
+
+      // Cek apakah URL Apps Script sudah diisi
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('PASTE_URL_WEB_APP')) {
+        btnSubmit.disabled = false;
+        btnSpinner.style.display = 'none';
+        btnText.textContent = 'KIRIM JAWABAN SURVEI';
+        showGlobalError('⚠️ Konfigurasi belum selesai: Silakan masukkan URL Web App Google Apps Script (/exec) pada variabel GAS_WEB_APP_URL di file index.html.');
+        return;
+      }
+
+      try {
+        // Menggunakan Content-Type text/plain agar terhindar dari CORS preflight browser pada Google Apps Script
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result && result.status === 'success') {
+          document.getElementById('surveyForm').style.display = 'none';
+          document.getElementById('progressWrapper').style.display = 'none';
+          document.getElementById('successCard').style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          showGlobalError(result ? result.message : 'Terjadi kesalahan saat menyimpan data.');
+        }
+      } catch (error) {
+        console.error('Submit error:', error);
+        showGlobalError('Gagal terhubung ke server Google Sheets. Periksa koneksi internet Anda dan coba lagi.');
+      } finally {
+        btnSubmit.disabled = false;
+        btnSpinner.style.display = 'none';
+        btnText.textContent = 'KIRIM JAWABAN SURVEI';
+      }
+    }
+
+    function showGlobalError(msg) {
+      const alertBox = document.getElementById('globalAlert');
+      alertBox.textContent = msg;
+      alertBox.style.display = 'block';
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetFormSurvey() {
+      document.getElementById('surveyForm').reset();
+      document.querySelectorAll('.conditional-box').forEach(box => box.classList.remove('active'));
+      document.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
+      document.getElementById('globalAlert').style.display = 'none';
+      
+      document.getElementById('successCard').style.display = 'none';
+      document.getElementById('surveyForm').style.display = 'block';
+      document.getElementById('progressWrapper').style.display = 'block';
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
