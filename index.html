@@ -724,7 +724,7 @@
       <div class="hero-desc-card grid-paper">
         <p>Survei ini bertujuan mengetahui kepuasan peserta terhadap kegiatan dan minat mereka untuk melanjutkan studi di Program Studi Pendidikan Biologi FKIP UMS, sebagai bahan evaluasi dan pengembangan kegiatan selanjutnya.</p>
         <div class="hero-meta-pills">
-          <span class="pill-tag-red">* Wajib Diisi</span>
+          <span class="pill-tag-red">WAJIB = Semua Pertanyaan Wajib Diisi</span>
           <span class="pill-tag-outline">⏱️ Estimasi ± 2 Menit</span>
           <span class="pill-tag-outline">📱 Mobile &amp; Desktop Friendly</span>
         </div>
@@ -759,8 +759,9 @@
 
         <div class="inner-paper-card grid-paper">
           <div class="q-group" id="group-nama">
-            <label class="q-label" for="nama">1. Nama (opsional)</label>
-            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap atau nama panggilan Anda">
+            <label class="q-label" for="nama">1. Nama <span class="req-star">WAJIB</span></label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+            <div class="error-msg">Mohon isi nama Anda.</div>
           </div>
 
           <div class="q-group" id="group-sekolah">
@@ -826,14 +827,15 @@
         <div class="section-head-bar">
           <div>
             <span class="section-pill-tag">BAGIAN C • STEP 03</span>
-            <h2 class="block-heading">KETERTARIKAN PADA PROGRAM STUDI PENDIDIKAN BIOLOGI FKIP UMS</h2>
+            <h2 class="block-heading">KETERTARIKAN PADA PROGRAM STUDI PENDIDIKAN BIOLOGI UMS</h2>
             <p class="block-subtext">Bantu kami memahami minat dan rencana studi Anda setelah lulus sekolah.</p>
           </div>
         </div>
 
         <div class="inner-paper-card grid-paper">
+          <!-- C1 -->
           <div class="q-group" id="group-c1">
-            <label class="q-label">1. Sebelum kegiatan ini, seberapa kenal kamu dengan Program Studi Pendidikan Biologi? <span class="req-star">WAJIB</span></label>
+            <label class="q-label">1. Sebelum mengikuti kegiatan ini, seberapa jauh kamu mengenal Program Studi Pendidikan Biologi UMS? <span class="req-star">WAJIB</span></label>
             <div class="likert-legend" style="margin-bottom: 12px;">
               <span><strong>1</strong> = Tidak kenal sama sekali</span>
               <span><strong>5</strong> = Sangat kenal</span>
@@ -848,18 +850,28 @@
             <div class="error-msg">Mohon pilih skala 1 sampai 5.</div>
           </div>
 
+          <!-- C2 -->
           <div class="q-group" id="group-c2">
-            <label class="q-label">2. Apakah kamu tertarik mendaftar Program Studi Pendidikan Biologi? <span class="req-star">WAJIB</span></label>
-            <div class="pill-group">
-              <label class="pill-option"><input type="radio" name="c2" value="Ya" required><span class="pill-label">Ya</span></label>
-              <label class="pill-option"><input type="radio" name="c2" value="Mungkin"><span class="pill-label">Mungkin</span></label>
-              <label class="pill-option"><input type="radio" name="c2" value="Tidak"><span class="pill-label">Tidak</span></label>
+            <label class="q-label">2. Dari mana kamu pertama kali atau selama ini memperoleh informasi tentang Program Studi Pendidikan Biologi UMS? <span style="font-weight:500; color:var(--text-muted); font-size:13px;">(Boleh memilih lebih dari satu)</span> <span class="req-star">WAJIB</span></label>
+            <div class="option-list">
+              <label class="choice-item"><input type="checkbox" name="c2" value="Keluarga atau saudara"><span>Keluarga atau saudara</span></label>
+              <label class="choice-item"><input type="checkbox" name="c2" value="Guru atau pihak sekolah"><span>Guru atau pihak sekolah</span></label>
+              <label class="choice-item"><input type="checkbox" name="c2" value="Teman atau alumni"><span>Teman atau alumni</span></label>
+              <label class="choice-item"><input type="checkbox" name="c2" value="Media sosial (Instagram, TikTok, YouTube, dan lainnya)"><span>Media sosial (Instagram, TikTok, YouTube, dan lainnya)</span></label>
+              <label class="choice-item"><input type="checkbox" name="c2" value="Website resmi Pendidikan Biologi FKIP UMS"><span>Website resmi Pendidikan Biologi FKIP UMS</span></label>
+              <label class="choice-item"><input type="checkbox" name="c2" value="Website resmi UMS"><span>Website resmi UMS</span></label>
+              <label class="choice-item"><input type="checkbox" name="c2" value="Kegiatan promosi atau sosialisasi kampus"><span>Kegiatan promosi atau sosialisasi kampus</span></label>
+              <label class="choice-item"><input type="checkbox" id="c2_lainnya_cb" name="c2" value="Lainnya"><span>Lainnya</span></label>
             </div>
-            <div class="error-msg">Mohon pilih salah satu jawaban.</div>
+            <div class="conditional-box" id="box-c2-lainnya">
+              <input type="text" id="c2_lainnya_text" placeholder="Tuliskan sumber informasi lainnya...">
+            </div>
+            <div class="error-msg">Mohon pilih minimal satu sumber informasi.</div>
           </div>
 
+          <!-- C3 -->
           <div class="q-group" id="group-c3">
-            <label class="q-label">3. Apakah kamu tertarik kuliah Pendidikan Biologi di UMS? <span class="req-star">WAJIB</span></label>
+            <label class="q-label">3. Setelah mengikuti kegiatan ini, apakah kamu tertarik untuk mendaftar di Program Studi Pendidikan Biologi? <span class="req-star">WAJIB</span></label>
             <div class="pill-group">
               <label class="pill-option"><input type="radio" name="c3" value="Ya" required><span class="pill-label">Ya</span></label>
               <label class="pill-option"><input type="radio" name="c3" value="Mungkin"><span class="pill-label">Mungkin</span></label>
@@ -868,49 +880,108 @@
             <div class="error-msg">Mohon pilih salah satu jawaban.</div>
           </div>
 
+          <!-- C4 -->
           <div class="q-group" id="group-c4">
-            <label class="q-label">4. Pilihan program studi pertamamu saat ini:</label>
-            <div class="dual-input-grid">
-              <div><span class="sub-label">Nama Program Studi</span><input type="text" id="c4_prodi" name="c4_prodi" placeholder="Contoh: Pendidikan Biologi"></div>
-              <div><span class="sub-label">Di Kampus</span><input type="text" id="c4_kampus" name="c4_kampus" placeholder="Contoh: UMS"></div>
+            <label class="q-label">4. Seberapa besar ketertarikanmu untuk melanjutkan kuliah di Program Studi Pendidikan Biologi UMS? <span class="req-star">WAJIB</span></label>
+            <div class="option-list">
+              <label class="choice-item"><input type="radio" name="c4" value="Sangat tertarik" required><span>Sangat tertarik</span></label>
+              <label class="choice-item"><input type="radio" name="c4" value="Tertarik"><span>Tertarik</span></label>
+              <label class="choice-item"><input type="radio" name="c4" value="Cukup tertarik"><span>Cukup tertarik</span></label>
+              <label class="choice-item"><input type="radio" name="c4" value="Kurang tertarik"><span>Kurang tertarik</span></label>
+              <label class="choice-item"><input type="radio" name="c4" value="Tidak tertarik"><span>Tidak tertarik</span></label>
             </div>
+            <div class="error-msg">Mohon pilih tingkat ketertarikan Anda.</div>
           </div>
 
+          <!-- C5 -->
           <div class="q-group" id="group-c5">
-            <label class="q-label">5. Apa yang paling membuatmu tertarik pada Pendidikan Biologi UMS? <span style="font-weight:500; color:var(--text-muted); font-size:13px;">(boleh pilih lebih dari satu)</span></label>
-            <div class="option-list">
-              <label class="choice-item"><input type="checkbox" name="c5" value="Prospek kerja menjadi guru/pendidik Biologi"><span>Prospek kerja menjadi guru/pendidik Biologi</span></label>
-              <label class="choice-item"><input type="checkbox" name="c5" value="Kegiatan laboratorium dan praktikum"><span>Kegiatan laboratorium dan praktikum</span></label>
-              <label class="choice-item"><input type="checkbox" name="c5" value="Peluang karier lain (peneliti, laboran, konsultan pendidikan, wirausaha)"><span>Peluang karier lain (peneliti, laboran, konsultan pendidikan, wirausaha)</span></label>
-              <label class="choice-item"><input type="checkbox" name="c5" value="Kualitas dosen dan akreditasi"><span>Kualitas dosen dan akreditasi</span></label>
-              <label class="choice-item"><input type="checkbox" name="c5" value="Beasiswa dan biaya kuliah"><span>Beasiswa dan biaya kuliah</span></label>
-              <label class="choice-item"><input type="checkbox" name="c5" value="Lingkungan kampus Islami"><span>Lingkungan kampus Islami</span></label>
-              <label class="choice-item"><input type="checkbox" id="c5_lainnya_cb" name="c5" value="Lainnya"><span>Lainnya</span></label>
+            <label class="q-label">5. Pilihan program studi pertamamu saat ini: <span class="req-star">WAJIB</span></label>
+            <div class="dual-input-grid">
+              <div><span class="sub-label">Program Studi</span><input type="text" id="c5_prodi" name="c5_prodi" placeholder="Contoh: Pendidikan Biologi" required></div>
+              <div><span class="sub-label">Di Kampus</span><input type="text" id="c5_kampus" name="c5_kampus" placeholder="Contoh: UMS" required></div>
             </div>
-            <div class="conditional-box" id="box-c5-lainnya">
-              <input type="text" id="c5_lainnya_text" placeholder="Tuliskan hal lain yang membuatmu tertarik...">
-            </div>
+            <div class="error-msg">Mohon isi pilihan program studi dan kampus tujuan Anda.</div>
           </div>
 
+          <!-- C6 -->
           <div class="q-group" id="group-c6">
-            <label class="q-label">6. Apa yang masih membuatmu ragu? <span style="font-weight:500; color:var(--text-muted); font-size:13px;">(boleh pilih lebih dari satu)</span></label>
+            <label class="q-label">6. Hal apa yang paling menarik perhatianmu dari Program Studi Pendidikan Biologi FKIP UMS? <span style="font-weight:500; color:var(--text-muted); font-size:13px;">(boleh pilih lebih dari satu)</span> <span class="req-star">WAJIB</span></label>
             <div class="option-list">
-              <label class="choice-item"><input type="checkbox" name="c6" value="Biaya"><span>Biaya</span></label>
-              <label class="choice-item"><input type="checkbox" name="c6" value="Lokasi"><span>Lokasi</span></label>
-              <label class="choice-item"><input type="checkbox" name="c6" value="Tertarik prodi lain"><span>Tertarik prodi lain</span></label>
-              <label class="choice-item"><input type="checkbox" name="c6" value="Belum tahu prospek kerja"><span>Belum tahu prospek kerja</span></label>
-              <label class="choice-item"><input type="checkbox" name="c6" value="Belum dapat izin orang tua"><span>Belum dapat izin orang tua</span></label>
-              <label class="choice-item"><input type="checkbox" id="c6_lainnya_cb" name="c6" value="Lainnya"><span>Lainnya</span></label>
+              <label class="choice-item">
+                <input type="checkbox" name="c6" value="Prospek kerja menjadi guru/pendidik Biologi">
+                <span>Prospek kerja menjadi guru/pendidik Biologi</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="c6" value="Kegiatan laboratorium dan praktikum">
+                <span>Kegiatan laboratorium dan praktikum</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="c6" value="Peluang karier lain (peneliti, laboran, konsultan pendidikan, wirausaha)">
+                <span>Peluang karier lain (peneliti, laboran, konsultan pendidikan, wirausaha)</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="c6" value="Kualitas dosen dan akreditasi">
+                <span>Kualitas dosen dan akreditasi</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="c6" value="Beasiswa dan biaya kuliah">
+                <span>Beasiswa dan biaya kuliah</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="c6" value="Lingkungan kampus Islami">
+                <span>Lingkungan kampus Islami</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" id="c6_lainnya_cb" name="c6" value="Lainnya">
+                <span>Lainnya</span>
+              </label>
             </div>
             <div class="conditional-box" id="box-c6-lainnya">
-              <input type="text" id="c6_lainnya_text" placeholder="Tuliskan hal lain yang masih membuatmu ragu...">
+              <input type="text" id="c6_lainnya_text" placeholder="Tuliskan hal lain yang menarik perhatianmu...">
             </div>
+            <div class="error-msg">Mohon pilih minimal satu hal yang menarik perhatian Anda.</div>
           </div>
 
+          <!-- C7 -->
           <div class="q-group" id="group-c7">
-            <label class="q-label" for="c7">7. Jalur masuk yang kamu rencanakan <span class="req-star">WAJIB</span></label>
-            <select id="c7" name="c7" required>
-              <option value="" disabled selected>-- Pilih Jalur Masuk PMB UMS --</option>
+            <label class="q-label">7. Apa yang masih menjadi pertimbangan atau kendala bagimu untuk memilih Program Studi Pendidikan Biologi UMS? <span style="font-weight:500; color:var(--text-muted); font-size:13px;">(boleh pilih lebih dari satu)</span> <span class="req-star">WAJIB</span></label>
+            <div class="option-list">
+              <label class="choice-item">
+                <input type="checkbox" name="c7" value="Biaya">
+                <span>Biaya</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="c7" value="Lokasi">
+                <span>Lokasi</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="c7" value="Tertarik prodi lain">
+                <span>Tertarik prodi lain</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="c7" value="Belum tahu prospek kerja">
+                <span>Belum tahu prospek kerja</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="c7" value="Belum dapat izin orang tua">
+                <span>Belum dapat izin orang tua</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" id="c7_lainnya_cb" name="c7" value="Lainnya">
+                <span>Lainnya</span>
+              </label>
+            </div>
+            <div class="conditional-box" id="box-c7-lainnya">
+              <input type="text" id="c7_lainnya_text" placeholder="Tuliskan pertimbangan atau kendala lainnya...">
+            </div>
+            <div class="error-msg">Mohon pilih minimal satu opsi pertimbangan/kendala.</div>
+          </div>
+
+          <!-- C8 -->
+          <div class="q-group" id="group-c8">
+            <label class="q-label" for="c8">8. Jalur penerimaan mahasiswa baru UMS apa yang kamu rencanakan untuk digunakan? <span class="req-star">WAJIB</span></label>
+            <select id="c8" name="c8" required>
+              <option value="" disabled selected>-- Pilih Jalur Penerimaan Mahasiswa Baru UMS --</option>
               <option value="Jalur Rapor (e-Seleksi)">Jalur Rapor (e-Seleksi)</option>
               <option value="Jalur Tes CBT (Computer Based Test)">Jalur Tes CBT (Computer Based Test)</option>
               <option value="Jalur Prestasi (Akademik / Non-Akademik / Tahfidz)">Jalur Prestasi (Akademik / Non-Akademik / Tahfidz)</option>
@@ -918,18 +989,19 @@
               <option value="Jalur Nilai UTBK">Jalur Nilai UTBK</option>
               <option value="Belum tahu">Belum tahu</option>
             </select>
-            <div class="error-msg">Mohon pilih jalur masuk yang Anda rencanakan.</div>
+            <div class="error-msg">Mohon pilih jalur penerimaan mahasiswa baru yang Anda rencanakan.</div>
           </div>
 
-          <div class="q-group" id="group-c8">
-            <label class="q-label">8. Bersediakah kamu dihubungi tim prodi/PMB untuk info pendaftaran? <span class="req-star">WAJIB</span></label>
+          <!-- C9 -->
+          <div class="q-group" id="group-c9">
+            <label class="q-label">9. Bersediakah kamu dihubungi tim prodi/PMB untuk info pendaftaran? <span class="req-star">WAJIB</span></label>
             <div class="pill-group">
-              <label class="pill-option"><input type="radio" name="c8_bersedia" value="Ya" required><span class="pill-label">Ya, bersedia</span></label>
-              <label class="pill-option"><input type="radio" name="c8_bersedia" value="Tidak"><span class="pill-label">Tidak</span></label>
+              <label class="pill-option"><input type="radio" name="c9_bersedia" value="Ya" required><span class="pill-label">Ya</span></label>
+              <label class="pill-option"><input type="radio" name="c9_bersedia" value="Tidak"><span class="pill-label">Tidak</span></label>
             </div>
-            <div class="conditional-box" id="box-c8-wa">
-              <label class="sub-label" for="c8_wa">Nomor WhatsApp (opsional)</label>
-              <input type="tel" id="c8_wa" name="c8_wa" placeholder="Contoh: 081234567890">
+            <div class="conditional-box" id="box-c9-wa">
+              <label class="sub-label" for="c9_wa">Jika ya, nomor WhatsApp (opsional)</label>
+              <input type="tel" id="c9_wa" name="c9_wa" placeholder="Contoh: 081234567890">
             </div>
             <div class="error-msg">Mohon pilih Ya atau Tidak.</div>
           </div>
@@ -948,13 +1020,15 @@
 
         <div class="inner-paper-card grid-paper">
           <div class="q-group" id="group-d1">
-            <label class="q-label" for="d1">1. Bagian kegiatan yang paling kamu sukai:</label>
-            <textarea id="d1" name="d1" placeholder="Ceritakan sesi atau momen yang paling berkesan bagi Anda..."></textarea>
+            <label class="q-label" for="d1">1. Bagian kegiatan yang paling kamu sukai: <span class="req-star">WAJIB</span></label>
+            <textarea id="d1" name="d1" placeholder="Ceritakan sesi atau momen yang paling berkesan bagi Anda..." required></textarea>
+            <div class="error-msg">Mohon isi bagian kegiatan yang paling Anda sukai.</div>
           </div>
 
           <div class="q-group" id="group-d2">
-            <label class="q-label" for="d2">2. Saran untuk kegiatan berikutnya:</label>
-            <textarea id="d2" name="d2" placeholder="Tuliskan saran atau harapan Anda untuk kegiatan Pendidikan Biologi UMS selanjutnya..."></textarea>
+            <label class="q-label" for="d2">2. Saran untuk kegiatan berikutnya: <span class="req-star">WAJIB</span></label>
+            <textarea id="d2" name="d2" placeholder="Tuliskan saran atau harapan Anda untuk kegiatan Pendidikan Biologi UMS selanjutnya..." required></textarea>
+            <div class="error-msg">Mohon tuliskan saran untuk kegiatan berikutnya.</div>
           </div>
         </div>
       </section>
@@ -999,17 +1073,17 @@
     // =========================================================================
     // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA (BERAKHIRAN /exec) DI SINI:
     // =========================================================================
-    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx2GsvJotUQic7cJkPSkzZ2BJZhGKlpW7yJwt4YHctFhwo-iaxaPczO3wylN5BRp2o/exec';
+    const GAS_WEB_APP_URL = 'PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_ANDA_DI_SINI';
 
     const pernyataanBagianB = [
-      { id: 'b1', text: 'Materi kuliah “The Science of Pee” menarik dan mudah dipahami' },
-      { id: 'b2', text: 'Dosen menyampaikan materi dengan jelas dan menyenangkan' },
-      { id: 'b3', text: 'Role play “Guru Biologi: Uji Urin Sederhana” membuat saya aktif terlibat' },
-      { id: 'b4', text: 'Lab tour menambah wawasan saya tentang fasilitas Pendidikan Biologi UMS' },
-      { id: 'b5', text: 'Sesi Ngobrol Bareng Mahasiswa membantu saya memahami kehidupan kuliah dan prospek karier' },
-      { id: 'b6', text: 'Kakak pendamping (LO) membantu dan ramah' },
-      { id: 'b7', text: 'Waktu setiap sesi sudah cukup' },
-      { id: 'b8', text: 'Secara keseluruhan saya puas mengikuti kegiatan ini' }
+      { id: 'b1', text: 'Materi kuliah “Uji Fisik dan Kimia Urin” menarik dan mudah dipahami' },
+      { id: 'b2', text: 'Dosen menyampaikan materi dengan jelas, menarik, dan menyenangkan.' },
+      { id: 'b3', text: 'Kegiatan praktik “Uji Fisik dan Kimia Urin” memberikan kesempatan kepada saya untuk terlibat secara aktif.' },
+      { id: 'b4', text: 'Kegiatan lab tour menambah wawasan saya tentang fasilitas dan lingkungan pembelajaran di Program Studi Pendidikan Biologi UMS.' },
+      { id: 'b5', text: 'Interaksi dengan mahasiswa dan kakak pendamping memberikan gambaran tentang kehidupan perkuliahan serta prospek karier lulusan Pendidikan Biologi.' },
+      { id: 'b6', text: 'Kakak pendamping (Liaison Officer/LO) & Asisten Dosen memberikan pendampingan dengan baik, ramah, dan responsif.' },
+      { id: 'b7', text: 'Alokasi waktu untuk setiap sesi kegiatan sudah memadai.' },
+      { id: 'b8', text: 'Secara keseluruhan, saya merasa puas dengan pelaksanaan kegiatan ini.' }
     ];
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1039,7 +1113,9 @@
             <span class="likert-num">#${index + 1}</span>
             <span>${item.text} <span class="req-star">WAJIB</span></span>
           </div>
-          <div class="likert-scale-row">${buttonsHtml}</div>
+          <div class="likert-scale-row">
+            ${buttonsHtml}
+          </div>
           <div class="error-msg">Mohon berikan penilaian skala 1 sampai 5 untuk pernyataan ini.</div>
         `;
         container.appendChild(div);
@@ -1065,17 +1141,21 @@
         });
       });
 
-      document.getElementById('c5_lainnya_cb').addEventListener('change', function() {
-        document.getElementById('box-c5-lainnya').classList.toggle('active', this.checked);
+      document.getElementById('c2_lainnya_cb').addEventListener('change', function() {
+        document.getElementById('box-c2-lainnya').classList.toggle('active', this.checked);
       });
 
       document.getElementById('c6_lainnya_cb').addEventListener('change', function() {
         document.getElementById('box-c6-lainnya').classList.toggle('active', this.checked);
       });
 
-      document.querySelectorAll('input[name="c8_bersedia"]').forEach(radio => {
+      document.getElementById('c7_lainnya_cb').addEventListener('change', function() {
+        document.getElementById('box-c7-lainnya').classList.toggle('active', this.checked);
+      });
+
+      document.querySelectorAll('input[name="c9_bersedia"]').forEach(radio => {
         radio.addEventListener('change', function() {
-          document.getElementById('box-c8-wa').classList.toggle('active', this.value === 'Ya');
+          document.getElementById('box-c9-wa').classList.toggle('active', this.value === 'Ya');
         });
       });
 
@@ -1084,6 +1164,7 @@
 
     function updateProgress() {
       const requiredFields = [
+        () => document.getElementById('nama').value.trim() !== '',
         () => document.getElementById('sekolah').value.trim() !== '',
         () => document.querySelector('input[name="kelas"]:checked') !== null,
         () => document.querySelector('input[name="jurusan"]:checked') !== null,
@@ -1096,10 +1177,16 @@
         () => document.querySelector('input[name="b7"]:checked') !== null,
         () => document.querySelector('input[name="b8"]:checked') !== null,
         () => document.querySelector('input[name="c1"]:checked') !== null,
-        () => document.querySelector('input[name="c2"]:checked') !== null,
+        () => document.querySelectorAll('input[name="c2"]:checked').length > 0,
         () => document.querySelector('input[name="c3"]:checked') !== null,
-        () => document.getElementById('c7').value !== '',
-        () => document.querySelector('input[name="c8_bersedia"]:checked') !== null
+        () => document.querySelector('input[name="c4"]:checked') !== null,
+        () => document.getElementById('c5_prodi').value.trim() !== '' && document.getElementById('c5_kampus').value.trim() !== '',
+        () => document.querySelectorAll('input[name="c6"]:checked').length > 0,
+        () => document.querySelectorAll('input[name="c7"]:checked').length > 0,
+        () => document.getElementById('c8').value !== '',
+        () => document.querySelector('input[name="c9_bersedia"]:checked') !== null,
+        () => document.getElementById('d1').value.trim() !== '',
+        () => document.getElementById('d2').value.trim() !== ''
       ];
 
       let completed = 0;
@@ -1131,6 +1218,7 @@
       document.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
       document.getElementById('globalAlert').style.display = 'none';
 
+      if (document.getElementById('nama').value.trim() === '') setError('group-nama');
       if (document.getElementById('sekolah').value.trim() === '') setError('group-sekolah');
       if (!document.querySelector('input[name="kelas"]:checked')) setError('group-kelas');
       if (!document.querySelector('input[name="jurusan"]:checked')) setError('group-jurusan');
@@ -1140,14 +1228,21 @@
       }
 
       if (!document.querySelector('input[name="c1"]:checked')) setError('group-c1');
-      if (!document.querySelector('input[name="c2"]:checked')) setError('group-c2');
+      if (document.querySelectorAll('input[name="c2"]:checked').length === 0) setError('group-c2');
       if (!document.querySelector('input[name="c3"]:checked')) setError('group-c3');
-      if (document.getElementById('c7').value === '') setError('group-c7');
-      if (!document.querySelector('input[name="c8_bersedia"]:checked')) setError('group-c8');
+      if (!document.querySelector('input[name="c4"]:checked')) setError('group-c4');
+      if (document.getElementById('c5_prodi').value.trim() === '' || document.getElementById('c5_kampus').value.trim() === '') setError('group-c5');
+      if (document.querySelectorAll('input[name="c6"]:checked').length === 0) setError('group-c6');
+      if (document.querySelectorAll('input[name="c7"]:checked').length === 0) setError('group-c7');
+      if (document.getElementById('c8').value === '') setError('group-c8');
+      if (!document.querySelector('input[name="c9_bersedia"]:checked')) setError('group-c9');
+
+      if (document.getElementById('d1').value.trim() === '') setError('group-d1');
+      if (document.getElementById('d2').value.trim() === '') setError('group-d2');
 
       if (!isValid && firstErrorElement) {
         const alertBox = document.getElementById('globalAlert');
-        alertBox.textContent = '⚠️ Masih ada pertanyaan wajib yang belum diisi. Silakan periksa kotak yang ditandai merah!';
+        alertBox.textContent = '⚠️ Semua pertanyaan wajib diisi! Silakan lengkapi kotak yang ditandai merah.';
         alertBox.style.display = 'block';
         firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
@@ -1196,20 +1291,20 @@
         b7: document.querySelector('input[name="b7"]:checked').value,
         b8: document.querySelector('input[name="b8"]:checked').value,
         c1: document.querySelector('input[name="c1"]:checked').value,
-        c2: document.querySelector('input[name="c2"]:checked').value,
+        c2: getCheckboxValues('c2', 'c2_lainnya_cb', 'c2_lainnya_text'),
         c3: document.querySelector('input[name="c3"]:checked').value,
-        c4_prodi: document.getElementById('c4_prodi').value,
-        c4_kampus: document.getElementById('c4_kampus').value,
-        c5: getCheckboxValues('c5', 'c5_lainnya_cb', 'c5_lainnya_text'),
+        c4: document.querySelector('input[name="c4"]:checked').value,
+        c5_prodi: document.getElementById('c5_prodi').value,
+        c5_kampus: document.getElementById('c5_kampus').value,
         c6: getCheckboxValues('c6', 'c6_lainnya_cb', 'c6_lainnya_text'),
-        c7: document.getElementById('c7').value,
-        c8_bersedia: document.querySelector('input[name="c8_bersedia"]:checked').value,
-        c8_wa: document.getElementById('c8_wa').value,
+        c7: getCheckboxValues('c7', 'c7_lainnya_cb', 'c7_lainnya_text'),
+        c8: document.getElementById('c8').value,
+        c9_bersedia: document.querySelector('input[name="c9_bersedia"]:checked').value,
+        c9_wa: document.getElementById('c9_wa').value,
         d1: document.getElementById('d1').value,
         d2: document.getElementById('d2').value
       };
 
-      // Cek apakah URL Apps Script sudah diisi
       if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('PASTE_URL_WEB_APP')) {
         btnSubmit.disabled = false;
         btnSpinner.style.display = 'none';
@@ -1219,7 +1314,6 @@
       }
 
       try {
-        // Menggunakan Content-Type text/plain agar terhindar dari CORS preflight browser pada Google Apps Script
         const response = await fetch(GAS_WEB_APP_URL, {
           method: 'POST',
           headers: {
